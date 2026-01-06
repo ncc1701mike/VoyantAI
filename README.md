@@ -1,6 +1,6 @@
 # History of the Universe 🌌
 
-A flashy, pink FastAPI application showcasing the history of the universe in one beautiful paragraph.
+A very bright, pulsating blue FastAPI application showcasing the history of the earth in one beautiful paragraph.
 
 ## Features
 
