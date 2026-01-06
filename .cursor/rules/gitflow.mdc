@@ -1,0 +1,57 @@
+---
+alwaysApply: true
+---
+**Clone the Repo**
+```bash
+git clone git@github.com:ncc1701mike/VoyantAI.git
+cd VoyantAI
+```
+
+**Create the ‘develop’ branch**
+```bash
+git checkout -b develop
+git push -u origin develop
+```
+
+**Prepare release from develop branch**
+```bash
+git checkout develop
+git pull origin develop
+git checkout -b release/1.2.0
+git push -u origin release/1.2.0
+```
+
+**Bug fixes and version updates**
+```bash
+git add .
+git commit -m “Fix login validation bug”
+git push
+```
+
+**Merge branch into main**
+```bash
+git checkout main
+git pull origin main
+git merge —no-ff release/1.2.0
+git push origin main
+```
+
+**Tag the release**
+```bash
+git tag -a v1.2.0 -m “Release version 1.2.0”
+git push origin v1.2.0
+```
+
+**Sync bug fixes**
+```bash
+git checkout develop
+git pull origin develop
+git merge —no-ff release/1.2.0
+git push origin develop
+```
+
+**Clean up**
+```bash
+git branch -d release/1.2.0
+git push origin —delete release/1.2.0
+```

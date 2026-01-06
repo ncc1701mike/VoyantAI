@@ -1,0 +1,116 @@
+# VoyantAI Project Rules - Gitflow Workflow
+
+## Gitflow Branch Strategy
+
+This project follows a strict Gitflow workflow. All development must adhere to the following branch structure and workflow.
+
+### Branch Types and Usage
+
+1. **main** - Production-ready code only
+   - Only receives merges from release branches
+   - Must always be stable and deployable
+   - Never commit directly to main
+
+2. **develop** - Integration branch for features
+   - Default branch for ongoing development
+   - Receives merges from feature branches
+   - Receives merges from release branches after release completion
+   - Use this branch for day-to-day development
+
+3. **feature/** - New features and enhancements
+   - Branch from: `develop`
+   - Merge back to: `develop`
+   - Naming: `feature/feature-name` (e.g., `feature/user-authentication`)
+   - Delete after merging
+
+4. **release/** - Preparing a new production release
+   - Branch from: `develop`
+   - Merge to: `main` and `develop`
+   - Naming: `release/x.y.z` (e.g., `release/1.2.0`)
+   - Only bug fixes and version updates allowed
+   - Delete after release is complete
+
+5. **hotfix/** - Critical production fixes
+   - Branch from: `main`
+   - Merge to: `main` and `develop`
+   - Naming: `hotfix/description` (e.g., `hotfix/security-patch`)
+   - Delete after merging
+
+### Workflow Rules
+
+#### Starting New Work
+- Always start from `develop` branch
+- Pull latest changes: `git checkout develop && git pull origin develop`
+- Create feature branch: `git checkout -b feature/your-feature-name`
+
+#### Committing Changes
+- Write clear, descriptive commit messages
+- Use present tense, imperative mood (e.g., "Add user authentication", "Fix login validation bug")
+- Include issue/ticket numbers if applicable
+- Commit frequently with logical, atomic changes
+
+#### Preparing a Release
+1. Ensure `develop` is up to date: `git checkout develop && git pull origin develop`
+2. Create release branch: `git checkout -b release/x.y.z`
+3. Update version numbers and changelog
+4. Fix any release-blocking bugs
+5. Test thoroughly
+6. Follow the release process in `.cursor/rules/gitflow.mdc`
+
+#### Merging Rules
+- Always use `--no-ff` flag for merges to preserve branch history
+- Never fast-forward merges to main or develop
+- Always pull latest changes before merging
+- Resolve all conflicts before pushing
+
+#### Release Process
+When preparing a release:
+1. Create release branch from develop
+2. Make version updates and bug fixes only
+3. Merge to main with `--no-ff`
+4. Tag the release: `git tag -a vx.y.z -m "Release version x.y.z"`
+5. Push tag: `git push origin vx.y.z`
+6. Merge back to develop to sync bug fixes
+7. Delete release branch locally and remotely
+
+### Version Numbering
+- Follow semantic versioning: MAJOR.MINOR.PATCH (e.g., 1.2.0)
+- MAJOR: Breaking changes
+- MINOR: New features, backward compatible
+- PATCH: Bug fixes, backward compatible
+
+### Code Quality Standards
+- All code must be tested before merging to develop
+- Code reviews required for merges to main
+- Follow Python PEP 8 style guidelines
+- Ensure all tests pass before creating release branches
+
+### Emergency Hotfixes
+For critical production issues:
+1. Branch from `main`: `git checkout -b hotfix/issue-description`
+2. Fix the issue
+3. Test thoroughly
+4. Merge to `main` and tag immediately
+5. Merge back to `develop`
+6. Delete hotfix branch
+
+### Prohibited Actions
+- ❌ Never commit directly to `main`
+- ❌ Never commit directly to `develop` (use feature branches)
+- ❌ Never delete `main` or `develop` branches
+- ❌ Never force push to `main` or `develop`
+- ❌ Never skip the release branch process for production releases
+
+### AI Assistant Guidelines
+When making code changes:
+1. Check current branch before making changes
+2. If on `main`, warn user and suggest creating appropriate branch
+3. For new features, ensure working on a `feature/` branch
+4. For bug fixes in release, ensure on `release/` branch
+5. Always suggest appropriate branch creation if needed
+6. Follow commit message conventions
+7. Remind user of merge process when appropriate
+
+### Reference
+For detailed git commands, see `.cursor/rules/gitflow.mdc`
+
